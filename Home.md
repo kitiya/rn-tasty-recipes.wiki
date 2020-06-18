@@ -44,13 +44,16 @@ export default FavoritesScreen;
 ```
 
 ## 109. Adding Fonts
-[expo-font](https://docs.expo.io/versions/latest/sdk/font/) allows loading fonts from the web and using them in React Native components.
-
 ### Adding "fonts" file to our project
 * Create a "fonts" folder inside the "assets" folder
 * Copy `.ttf` file into the fonts folder
    * `OpenSans-Bold.ttf`
    * `OpenSans-Regular.ttf`
+
+## Expo Font
+[expo-font](https://docs.expo.io/versions/latest/sdk/font/) allows loading fonts from the web and using them in React Native components.
+
+
 
 ### Installation
 ```
@@ -58,7 +61,7 @@ $ expo install expo-font
 ```
 We use `expo` instead of `npm` to guarantee that we're installing the right version of the package for our Expo version
 
-### API
+### `expo-font` API
 ``` js
 import * as Font from 'expo-font';
 ```
@@ -92,3 +95,21 @@ The `loadAsync()` method returns a promise that resolves when the font has loade
 
 #### `isLoaded` (another API)
 #### `isLoading` (another API)
+
+## `AppLoading` Component
+[`AppLoading`](https://docs.expo.io/versions/v37.0.0/sdk/app-loading/) is a React component that tells Expo to keep the app loading screen open if it is the first and only component rendered in your app. Unless `autoHideSplash` prop is set to `false`, the loading screen will disappear and your app will be visible when the component is removed.
+
+This is incredibly useful to let you download and cache fonts, logos, icon images, and other assets that you want to be sure the user has on their device for an optimal experience before rendering and they start using the app.
+
+### `AppLoading` API
+``` js
+import { AppLoading } from 'expo';
+```
+
+### `AppLoading` Props
+The following props are recommended, but optional for the sake of backwards compatibility.
+
+* `startAsync` (function) -- A `function` that returns a `Promise`, and the `Promise` should resolve when the app is done loading required data and assets.
+* `onError` (function) -- If `startAsync` throws an error, it is caught and passed into the function provided to `onError`.
+* `onFinish` (function) -- (Required if you provide `startAsync`). Called when `startAsync` resolves or rejects. This should be used to set state and unmount the `AppLoading` component.
+* `autoHideSplash` (boolean) -- Whether to hide the native splash screen as soon as you unmount the `AppLoading` component.
