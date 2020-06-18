@@ -50,10 +50,43 @@ export default FavoritesScreen;
    * `OpenSans-Bold.ttf`
    * `OpenSans-Regular.ttf`
 
+### Code example in the `App.js` file
+``` js
+import React, { useState } from "react";
+import { Text, View } from "react-native";
+import * as Font from "expo-font";
+import { AppLoading } from "expo";
+
+const fetchFonts = () => {
+  return Font.loadAsync({
+    "open-sans": require("./assets/fonts/OpenSans-Regular.ttf"),
+    "open-sans-bold": require("./assets/fonts/OpenSans-Bold.ttf"),
+  });
+};
+
+export default function App() {
+  const [fontLoaded, setFontLoaded] = useState(false);
+
+  if (!fontLoaded) {
+    return (
+      <AppLoading
+        startAsync={fetchFonts}
+        onFinish={() => setFontLoaded(true)}
+      />
+    );
+  }
+
+  return (
+    <View>
+      <Text>Open up App.js to start working on your app!!!</Text>
+    </View>
+  );
+}
+```
+
+
 ## Expo Font
 [expo-font](https://docs.expo.io/versions/latest/sdk/font/) allows loading fonts from the web and using them in React Native components.
-
-
 
 ### Installation
 ```
