@@ -146,3 +146,22 @@ The following props are recommended, but optional for the sake of backwards comp
 * `onError` (function) -- If `startAsync` throws an error, it is caught and passed into the function provided to `onError`.
 * `onFinish` (function) -- (Required if you provide `startAsync`). Called when `startAsync` resolves or rejects. This should be used to set state and unmount the `AppLoading` component.
 * `autoHideSplash` (boolean) -- Whether to hide the native splash screen as soon as you unmount the `AppLoading` component.
+
+## 111. Installing React Navigation & Adding Navigation to the App
+[React Navigation](https://reactnavigation.org/docs/4.x/getting-started) is made up of some core utilities and those are then used by navigators to create the navigation structure in your app.
+
+### Installation
+```
+$ npm install react-navigation
+``` 
+
+#### Installing dependencies into an Expo managed project
+* react-native-gesture-handler
+* react-native-reanimated
+* react-native-screens
+* react-native-safe-area-context
+* @react-native-community/masked-view
+
+```
+$ expo install react-native-gesture-handler react-native-reanimated react-native-screens react-native-safe-area-context @react-native-community/masked-view
+```
