@@ -165,8 +165,8 @@ $ npm install react-navigation
 ```
 $ expo install react-native-gesture-handler react-native-reanimated react-native-screens react-native-safe-area-context @react-native-community/masked-view
 ```
+## 112. Installing Different Navigators
 
-### For React Navigation v4 or higher
 If you're using [`React Navigation v4`](https://reactnavigation.org/docs/4.x/getting-started/) or higher, you need to install the different navigators which we'll use in this tutorial (`StackNavigator`, `DrawerNavigator`, `TabsNavigator`) separately with `v3` and lower, it was part of `react-navigation` itself).
 
 ```
