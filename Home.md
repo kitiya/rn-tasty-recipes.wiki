@@ -426,6 +426,10 @@ CategoriesScreen.navigationOptions = {
 
 
 ## 120. Passing & Reading Params Upon Navigation | [Link](https://reactnavigation.org/docs/4.x/params)
+* `navigate` and `push` accept an optional second argument to let you pass parameters to the route you are navigating to. For example: `props.navigation.navigate('RouteName', {paramName: 'value'})`.
+* You can read the params through `props.navigation.getParam`
+* As an alternative to `getParam`, you may use `props.navigation.state.params`. It is `null` if no parameters are specified.
+
 ### <u>Project Code</u>
 #### `CategoriesScreen.js`
 
