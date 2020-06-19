@@ -303,3 +303,65 @@ props.navigation.navigate({ routeName: "CategoryRecipes" });
 ### Going back | [Link](https://reactnavigation.org/docs/4.x/navigating#going-back)
 * You can go back to an existing screen in the stack with `props.navigation.navigate('RouteName')`, and you can go back to the first screen in the stack with `props.navigation.popToTop()`.
 
+
+## 118. Outputting a Grid of Categories
+
+### Project Code
+#### `models/category.js`
+``` js
+class Category {
+  constructor(id, title, color) {
+    this.id = id;
+    this.title = title;
+    this.color = color;
+  }
+}
+
+export default Category;
+```
+
+#### `data.dummy-data.js`
+```js
+import Category from "../models/category";
+
+export const CATEGORIES = [
+  new Category("c1", "Italian", "#f5428d"),
+  new Category("c2", "Quick & Easy", "#f54242"),
+  new Category("c3", "Hamburgers", "#f5a442"),
+  new Category("c4", "German", "#f5d142"),
+  new Category("c5", "Light & Lovely", "#368dff"),
+  new Category("c6", "Exotic", "#41d95d"),
+  new Category("c7", "Breakfast", "#9eecff"),
+  new Category("c8", "Asian", "#b9ffb0"),
+  new Category("c9", "French", "#ffc7ff"),
+  new Category("c10", "Summer", "#47fced"),
+];
+```
+
+#### `screens/CategoriesScreen.js`
+``` js
+import React from "react";
+import { View, Text, FlatList, StyleSheet } from "react-native";
+import { CATEGORIES } from "../data/dummy-data";
+
+const renderGridItem = (itemData) => {
+  return (
+    <View style={styles.gridItem}>
+      <Text>{itemData.item.title}</Text>
+    </View>
+  );
+};
+
+const CategoriesScreen = (props) => {
+  return (
+    <FlatList
+      keyExtractor={(item, index) => item.id}
+      data={CATEGORIES}
+      renderItem={renderGridItem}
+      numColumns={2}
+    />
+  );
+};
+
+```
+
