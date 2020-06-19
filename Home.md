@@ -204,7 +204,10 @@ export default createAppContainer(RecipesNavigator);
 ```
 
 ## `createStackNavigator`
-[`createStackNavigator`](https://reactnavigation.org/docs/4.x/stack-navigator) provides a way for your app to transition between screens where each new screen is placed on top of a stack. It returns a navigation container which is a react component.
+* [`createStackNavigator`](https://reactnavigation.org/docs/4.x/stack-navigator) provides a way for your app to transition between screens where each new screen is placed on top of a stack. 
+* `createStackNavigator` is a function that takes a route configuration object and an options object and returns a navigation container which is a React component. 
+* The keys in the route configuration object are the route names and the values are the configuration for that route. The only required property on the configuration is the `screen` (the component to use for the route).
+
 
 ### Installation
 ```
