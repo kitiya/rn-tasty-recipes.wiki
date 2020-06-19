@@ -306,7 +306,7 @@ props.navigation.navigate({ routeName: "CategoryRecipes" });
 
 ## 118. Outputting a Grid of Categories
 
-### Project Code
+### <u>Project Code</u>
 #### `models/category.js`
 ``` js
 class Category {
@@ -365,3 +365,61 @@ const CategoriesScreen = (props) => {
 
 ```
 
+
+## 119. Configuring the Header with Navigation Options
+In this tutorial we added:
+* `TouchableOpacity` component
+* `navigationOptions`
+   * headerTitle
+   * headerStyle
+   * headerTintColor
+
+### <u>Project Code</u>
+#### `CategoriesScreen.js`
+``` js
+import React from "react";
+import {
+  View,
+  Text,
+  FlatList,
+  TouchableOpacity,
+  Platform,
+  StyleSheet,
+} from "react-native";
+import { CATEGORIES } from "../data/dummy-data";
+import Colors from "../constants/Colors";
+
+const CategoriesScreen = (props) => {
+  const renderGridItem = (itemData) => {
+    return (
+      <TouchableOpacity
+        style={styles.gridItem}
+        onPress={() => {
+          props.navigation.navigate({ routeName: "CategoryRecipes" });
+        }}
+      >
+        <View>
+          <Text style={{ color: Colors.light }}>{itemData.item.title}</Text>
+        </View>
+      </TouchableOpacity>
+    );
+  };
+
+  return (
+    <FlatList
+      keyExtractor={(item, index) => item.id}
+      data={CATEGORIES}
+      renderItem={renderGridItem}
+      numColumns={2}
+    />
+  );
+};
+
+CategoriesScreen.navigationOptions = {
+  headerTitle: "Recipe Categories",
+  headerStyle: {
+    backgroundColor: Platform.OS == "ios" ? Colors.light : Colors.primary,
+  },
+  headerTintColor: Platform.OS == "ios" ? Colors.primary : Colors.light,
+};
+```
