@@ -165,6 +165,9 @@ $ npm install react-navigation
 ```
 $ expo install react-native-gesture-handler react-native-reanimated react-native-screens react-native-safe-area-context @react-native-community/masked-view
 ```
+
+
+
 ## 112. Installing Different Navigators
 
 If you're using [`React Navigation v4`](https://reactnavigation.org/docs/4.x/getting-started/) or higher, you need to install the different navigators which we'll use in this tutorial (`StackNavigator`, `DrawerNavigator`, `TabsNavigator`) separately with `v3` and lower, it was part of `react-navigation` itself).
@@ -173,4 +176,77 @@ If you're using [`React Navigation v4`](https://reactnavigation.org/docs/4.x/get
 npm install --save react-navigation-stack
 npm install --save react-navigation-tabs
 npm install --save react-navigation-drawer
+```
+
+
+## 113. Creating a `StackNavigator`
+Create "`navigation/RecipesNavigator.js`" file inside the project
+
+``` js
+// navigation/RecipesNavigator.js
+import { createAppContainer } from "react-navigation";
+import { createStackNavigator } from "react-navigation-stack";
+
+import CategoriesScreen from "../screens/CategoriesScreen";
+import CategoryRecipesScreen from "../screens/CategoryRecipesScreen";
+import RecipeDetailScreen from "../screens/RecipeDetailScreen";
+
+const RecipesNavigator = createStackNavigator({
+  Categories: CategoriesScreen,
+  CategoryRecipes: {
+    screen: CategoryRecipesScreen,
+  },
+  RecipeDetail: RecipeDetailScreen,
+});
+
+export default createAppContainer(RecipesNavigator);
+
+```
+
+## `createStackNavigator`
+[`createStackNavigator`](https://reactnavigation.org/docs/4.x/stack-navigator) provides a way for your app to transition between screens where each new screen is placed on top of a stack. It returns a navigation container which is a react component.
+
+### Installation
+```
+npm install react-navigation-stack @react-native-community/masked-view
+```
+
+### API Definition
+```js
+import { createStackNavigator } from 'react-navigation-stack';
+
+createStackNavigator(RouteConfigs, StackNavigatorConfig);
+```
+
+#### `RouteConfigs`
+The [route configs](https://reactnavigation.org/docs/4.x/stack-navigator#routeconfigs) object is a mapping from route name to a route config, which tells the navigator what to present for that route.
+
+``` js
+createStackNavigator({
+  // For each screen that you can navigate to, create a new entry like this:
+  Profile: {
+    // `ProfileScreen` is a React component that will be the main content of the screen.
+    screen: ProfileScreen,
+    // When `ProfileScreen` is loaded by the StackNavigator, it will be given a `navigation` prop.
+
+    // ... More optional configurations
+    }),
+  },
+
+  ...MyOtherRoutes,
+});
+```
+
+## `createAppContainer`
+[App Containers](https://reactnavigation.org/docs/4.x/app-containers/) are responsible for managing your app state and linking your top-level navigator to the app environment. 
+
+``` js
+import { createAppContainer } from 'react-navigation';
+import { createStackNavigator } from 'react-navigation-stack';
+
+const RootStack = createStackNavigator({ /* your routes here */ });
+const AppContainer = createAppContainer(RootStack);
+
+// Now AppContainer is the main component for React to render
+export default AppContainer;
 ```
