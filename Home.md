@@ -257,7 +257,7 @@ export default AppContainer;
 
 ## 114. Navigating Between Screens
 
-### Project Code: Navigating from the `CategoriesScreen` to the `CategoryRecipesScreen`
+### Project Code: Navigating to a new screen
 
 ``` js
 import React from "react";
@@ -284,7 +284,6 @@ const CategoriesScreen = (props) => {
 * navigate('CategoryRecipes'): we call the navigate function (on the navigation prop — naming is hard!) with the name of the route that we'd like to move the user to.
 * If we call `props.navigation.navigate` with a route name that we haven't defined on a stack navigator, nothing will happen. Said another way, we can only navigate to routes that have been defined on our stack navigator — we cannot navigate to an arbitrary component.
 * Note that both syntaxes below will work the same:
-
 ``` js
 props.navigation.navigate("CategoryRecipes");
 props.navigation.navigate({ routeName: "CategoryRecipes" });
