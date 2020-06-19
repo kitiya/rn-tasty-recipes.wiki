@@ -423,3 +423,42 @@ CategoriesScreen.navigationOptions = {
   headerTintColor: Platform.OS == "ios" ? Colors.primary : Colors.light,
 };
 ```
+
+
+## 120. Passing & Reading Params Upon Navigation | [Link](https://reactnavigation.org/docs/4.x/params)
+### <u>Project Code</u>
+#### `CategoriesScreen.js`
+
+``` js
+<TouchableOpacity
+  onPress={() => {
+    props.navigation.navigate({
+      routeName: "CategoryRecipes",
+      params: {
+        // passing value of "categoryId" param to the next screen
+        categoryId: itemData.item.id,
+      },
+    });
+  }}
+>
+</TouchableOpacity>
+```
+
+#### `CategoryRecipesScreen.js`
+
+``` js
+import { CATEGORIES } from "../data/dummy-data";
+
+const CategoryRecipesScreen = (props) => {
+
+  // "categoryId" has to be the same params name from the `CategoriesScreen`
+  const catId = props.navigation.getParam("categoryId");
+
+  const selectedCategory = CATEGORIES.find((item) => item.id === catId);
+  return (
+    <View style={styles.screen}>
+      <Text>{selectedCategory.title}</Text>
+    </View>
+  );
+};
+```
