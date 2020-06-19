@@ -436,12 +436,18 @@ CategoriesScreen.navigationOptions = {
 ``` js
 <TouchableOpacity
   onPress={() => {
+    // alternative syntax #1:
     props.navigation.navigate({
       routeName: "CategoryRecipes",
       params: {
         // passing value of "categoryId" param to the next screen
         categoryId: itemData.item.id,
       },
+    });
+
+    // alternative syntax #2:
+    props.navigation.navigate("CategoryRecipes", {
+      categoryId: itemData.item.id,
     });
   }}
 >
