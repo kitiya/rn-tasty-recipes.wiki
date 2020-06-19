@@ -206,7 +206,7 @@ export default createAppContainer(RecipesNavigator);
 ## `createStackNavigator`
 * [`createStackNavigator`](https://reactnavigation.org/docs/4.x/stack-navigator) provides a way for your app to transition between screens where each new screen is placed on top of a stack. 
 * `createStackNavigator` is a function that takes a route configuration object and an options object and returns a navigation container which is a React component. 
-* The keys in the route configuration object are the route names and the values are the configuration for that route. The only required property on the configuration is the `screen` (the component to use for the route).
+* The keys in the route configuration object are the **route names** and the values are the configuration for that route. The only required property on the configuration is the `screen` (the component to use for the route).
 
 
 ### Installation
@@ -252,4 +252,40 @@ const AppContainer = createAppContainer(RootStack);
 
 // Now AppContainer is the main component for React to render
 export default AppContainer;
+```
+
+
+## 114. Navigating Between Screens
+
+### Project Code: Navigating from the `CategoriesScreen` to the `CategoryRecipesScreen`
+
+``` js
+import React from "react";
+import { View, Text, Button, StyleSheet } from "react-native";
+
+const CategoriesScreen = (props) => {
+  console.log(props);
+  return (
+    <View style={styles.screen}>
+      <Text>THE CATEGORIES SCREEN!</Text>
+      <Button
+        title="Go to Recipes"
+        onPress={() => {
+          props.navigation.navigate("CategoryRecipes");
+          // props.navigation.navigate({ routeName: "CategoryRecipes" });
+        }}
+      />
+    </View>
+  );
+};
+```
+
+* `props.navigation`: the navigation prop is passed into every screen component (definition) in stack navigator.
+* navigate('CategoryRecipes'): we call the navigate function (on the navigation prop — naming is hard!) with the name of the route that we'd like to move the user to.
+* If we call `props.navigation.navigate` with a route name that we haven't defined on a stack navigator, nothing will happen. Said another way, we can only navigate to routes that have been defined on our stack navigator — we cannot navigate to an arbitrary component.
+* Note that both syntaxes below will work the same:
+
+``` js
+props.navigation.navigate("CategoryRecipes");
+props.navigation.navigate({ routeName: "CategoryRecipes" });
 ```
