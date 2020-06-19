@@ -296,6 +296,6 @@ props.navigation.navigate({ routeName: "CategoryRecipes" });
 * `props.navigation.navigate('RouteName')` pushes a new route to the stack navigator if it's not already in the stack, otherwise, it jumps to that screen.
 * We can call `props.navigation.push('RouteName')` as many times as we like and it will continue pushing routes.
 * The header bar will automatically show a back button, but you can programmatically go back by calling `props.navigation.goBack()`. On Android, the hardware back button just works as expected.
-* You can go back to an existing screen in the stack with `props.navigation.navigate('RouteName')`, and you can go back to the first screen in the stack with this.props.navigation.popToTop().
+* You can go back to an existing screen in the stack with `props.navigation.navigate('RouteName')`, and you can go back to the first screen in the stack with `props.navigation.popToTop()`.
 * `props.navigation.replace('RouteName')` replaces the current route with a new one. You can't go back because the stack is empty otherwise, this is the only screen. It can be useful for example on a login screen after a user did sign in.
 * The navigation prop is available to all screen components (components defined as screens in route configuration and rendered by React Navigation as a route).
