@@ -430,7 +430,9 @@ CategoriesScreen.navigationOptions = {
 * You can read the params through `props.navigation.getParam`
 * As an alternative to `getParam`, you may use `props.navigation.state.params`. It is `null` if no parameters are specified.
 
-### <u>Project Code</u>
+### <u>Project Code</u>:
+* Passing `categoryId` param from `CategoriesScreen` to `CategoryRecipesScreen`
+
 #### `CategoriesScreen.js`
 
 ``` js
