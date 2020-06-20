@@ -502,3 +502,61 @@ CategoryRecipesScreen.navigationOptions = (navigationData) => {
   };
 };
 ```
+
+
+## 122. Default NavigationOptions & Config
+### `createStackNavigator`
+The `createStackNavigator` function has 2 arguments:
+* `RouteConfigs` ([lesson#113](https://github.com/kitiya/rn-tasty-recipes/wiki#api-definition))
+* **`StackNavigatorConfig`**
+
+#### API Definition of the `createStackNavigator`
+``` js
+import { createStackNavigator } from 'react-navigation-stack';
+
+createStackNavigator(RouteConfigs, StackNavigatorConfig);
+```
+
+### [`StackNavigatorConfig`](https://reactnavigation.org/docs/4.x/stack-navigator/#stacknavigatorconfig)
+* Options for the `router`:
+  * `initialRouteName` - Sets the default screen of the stack. Must match one of the keys in route configs.
+  * `initialRouteParams` - The params for the initial route
+  * `initialRouteKey` - Optional identifier of the initial route
+  * `navigationOptions` - Navigation options for the navigator itself, to configure a parent navigator
+  * **`defaultNavigationOptions`** - Default navigation options to use for screens
+  * `paths` - A mapping of overrides for the paths set in the route configs
+* Visual option
+  * `mode` - Defines the style for rendering and transitions:
+  * `headerMode` - Specifies how the header should be rendered:
+  * `keyboardHandlingEnabled`
+
+### `defaultNavigationOptions`
+### <u>Project Code</u>:
+* Setting up header styling using `defaultNavigationOptions`
+
+#### `navigation/RecipesNavigator.js`
+``` js
+const RecipesNavigator = createStackNavigator(
+  {
+    // arg#1: RouteConfigs object
+    Categories: CategoriesScreen,
+    CategoryRecipes: {
+      screen: CategoryRecipesScreen,
+    },
+    RecipeDetail: RecipeDetailScreen,
+  },
+  {
+    // arg#2: StackNavigatorConfig object
+    defaultNavigationOptions: {
+      headerStyle: {
+        backgroundColor: Platform.OS == "ios" ? Colors.light : Colors.primary,
+      },
+      headerTintColor: Platform.OS == "ios" ? Colors.primary : Colors.light,
+    },
+
+    // example of other StackNavigatorConfig
+    // initialRouteName: "RecipeDetail",
+    // mode: "modal",
+  }
+);
+```
