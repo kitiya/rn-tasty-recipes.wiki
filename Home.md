@@ -560,3 +560,19 @@ const RecipesNavigator = createStackNavigator(
   }
 );
 ```
+
+### [react-native-screens](https://docs.expo.io/versions/latest/sdk/screens/)
+`react-native-screens` provides native primitives to represent screens instead of plain `<View>` components in order to better take advantage of operating system behavior and optimizations around screens.
+
+#### Installation
+```
+$ expo install react-native-screens
+```
+
+#### API
+To use `react-native-screens` with `react-navigation`, you will need to enable it before rendering any screens. Add the following code to your main application file (e.g. `App.js`):
+
+``` js
+import { enableScreens } from 'react-native-screens';
+enableScreens();
+```
