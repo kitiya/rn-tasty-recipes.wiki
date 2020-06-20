@@ -474,3 +474,31 @@ const CategoryRecipesScreen = (props) => {
   );
 };
 ```
+
+
+## 121. Setting Dynamic Navigation Options
+#### The `navigationOptions` can be:
+* **`object`** - if you have static hardcoded configuration values (see code example in the lesson #119).
+* **`function`** - if you need a dynamic configuration that depends on changing data. 
+  * When using a function, React will pass in some navigation data for you.
+  * This function should return an object with your navigation options.
+
+#### `CategoryRecipesScreen.js`
+``` js
+CategoryRecipesScreen.navigationOptions = (navigationData) => {
+
+  // console.log(navigationData);
+  const catId = navigationData.navigation.getParam("categoryId");
+
+  const selectedCategory = CATEGORIES.find((item) => item.id === catId);
+
+  return {
+    // the header is dynamically rendered
+    headerTitle: selectedCategory.title,
+    headerStyle: {
+      backgroundColor: Platform.OS == "ios" ? Colors.light : Colors.primary,
+    },
+    headerTintColor: Platform.OS == "ios" ? Colors.primary : Colors.light,
+  };
+};
+```
