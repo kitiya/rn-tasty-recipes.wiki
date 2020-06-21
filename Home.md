@@ -690,3 +690,40 @@ export const RECIPE = [
   // more Recipe
 ];
 ```
+
+
+## 125. Loading recipes for categories
+### <u>Project Code</u>:
+
+#### `CategoryRecipeScreen.js`
+``` js
+import React from "react";
+import { View, Text, FlatList, StyleSheet } from "react-native";
+import { RECIPES } from "../data/dummy-data";
+
+const CategoryRecipesScreen = (props) => {
+  const catId = props.navigation.getParam("categoryId");
+
+  const displayedRecipes = RECIPES.filter(
+    (recipe) => recipe.categoryIds.indexOf(catId) >= 0
+  );
+
+  const renderRecipeItem = (itemData) => {
+    return (
+      <View>
+        <Text>{itemData.item.title}</Text>
+      </View>
+    );
+  };
+
+  return (
+    <View style={styles.screen}>
+      <FlatList
+        keyExtractor={(item, index) => item.id}
+        data={displayedRecipes}
+        renderItem={renderRecipeItem}
+      />
+    </View>
+  );
+};
+```
