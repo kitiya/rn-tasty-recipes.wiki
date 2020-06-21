@@ -730,3 +730,154 @@ const CategoryRecipesScreen = (props) => {
   );
 };
 ```
+
+
+## 126. Rendering a Recipes List
+
+### <u>Project Code</u>:
+
+#### `CategoryRecipeScreen.js`
+* Filtered `RECIPES` data to get recipes in a selected category
+* Rendering `RecipeItem` inside the `FlatList` component
+
+
+``` js
+import React from "react";
+import { View, FlatList, StyleSheet } from "react-native";
+import { CATEGORIES, RECIPES } from "../data/dummy-data";
+import RecipeItem from "../components/RecipeItem";
+
+const CategoryRecipesScreen = (props) => {
+  const catId = props.navigation.getParam("categoryId");
+
+  const displayedRecipes = RECIPES.filter(
+    (recipe) => recipe.categoryIds.indexOf(catId) >= 0
+  );
+
+  const renderRecipeItem = (itemData) => {
+    return (
+      <RecipeItem
+        title={itemData.item.title}
+        image={itemData.item.imageUrl}
+        duration={itemData.item.duration}
+        complexity={itemData.item.complexity}
+        affordability={itemData.item.affordability}
+        onSelectRecipe={() => {}}
+      />
+    );
+  };
+
+  return (
+    <View style={styles.screen}>
+      <FlatList
+        keyExtractor={(item, index) => item.id}
+        data={displayedRecipes}
+        renderItem={renderRecipeItem}
+        style={{ width: "100%" }}
+      />
+    </View>
+  );
+};
+
+CategoryRecipesScreen.navigationOptions = (navigationData) => {
+  const catId = navigationData.navigation.getParam("categoryId");
+  const selectedCategory = CATEGORIES.find((item) => item.id === catId);
+
+  return {
+    headerTitle: selectedCategory.title,
+  };
+};
+
+const styles = StyleSheet.create({
+  screen: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+});
+
+export default CategoryRecipesScreen;
+
+```
+
+#### `component/RecipeItem.js`
+* Create a new `RecipeItem` component to be rendered inside the `CategoryRecipesScreen`
+
+``` js
+import React from "react";
+import {
+  TouchableOpacity,
+  View,
+  Text,
+  ImageBackground,
+  StyleSheet,
+} from "react-native";
+import Colors from "../constants/Colors";
+
+const RecipeItem = (props) => {
+  return (
+    <View style={styles.recipeItem}>
+      <TouchableOpacity onPress={props.onSelectRecipe}>
+        <View>
+          <View style={{ ...styles.recipeRow, ...styles.recipeHeader }}>
+            <ImageBackground
+              source={{ uri: props.image }}
+              style={styles.bgImage}
+            >
+              <View style={styles.titleContainer}>
+                <Text numberOfLines={1} style={styles.title}>
+                  {props.title}
+                </Text>
+              </View>
+            </ImageBackground>
+          </View>
+          <View style={{ ...styles.recipeRow, ...styles.recipeDetail }}>
+            <Text>{props.duration} m</Text>
+            <Text>{props.complexity.toUpperCase()}</Text>
+            <Text>{props.affordability.toUpperCase()}</Text>
+          </View>
+        </View>
+      </TouchableOpacity>
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({
+  recipeItem: {
+    height: 200,
+    width: "100%",
+    marginVertical: 5,
+    backgroundColor: Colors.accent,
+    borderRadius: 10,
+    overflow: "hidden",
+  },
+  recipeRow: {
+    flexDirection: "row",
+  },
+  recipeHeader: { height: "85%" },
+  recipeDetail: {
+    paddingHorizontal: 10,
+    justifyContent: "space-between",
+    alignItems: "center",
+    height: "15%",
+  },
+  bgImage: {
+    width: "100%",
+    height: "100%",
+    justifyContent: "flex-end",
+  },
+  titleContainer: {
+    paddingVertical: 5,
+    paddingHorizontal: 12,
+    backgroundColor: "rgba(0,0,0,0.5)",
+  },
+  title: {
+    fontFamily: "open-sans-bold",
+    fontSize: 20,
+    color: Colors.light,
+    textAlign: "center",
+  },
+});
+export default RecipeItem;
+```
+
