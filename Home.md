@@ -645,3 +645,48 @@ const styles = StyleSheet.create({
   },
 });
 ```
+
+
+
+## 124. Adding Recipe Models & Data
+### <u>Project Code</u>:
+
+#### `models/recipe.js`
+``` js
+class Recipe {
+  constructor(
+    id,
+    categoryIds,
+    title,
+    /// more args
+  ) {
+    this.id = id;
+    this.categoryIds = categoryIds;
+    this.title = title;
+    /// more code
+  }
+}
+
+export default Recipe;
+```
+
+#### `data/dummy-data.js`
+``` js
+import Recipe from "../models/recipe";
+
+export const RECIPE = [
+  new Recipe(
+    "m1",
+    ["c1", "c2"],
+    "Spaghetti with Tomato Sauce",
+  ),
+
+  new Recipe(
+    "m2",
+    ["c2"],
+    "Toast Hawaii",
+  ),
+
+  // more Recipe
+];
+```
