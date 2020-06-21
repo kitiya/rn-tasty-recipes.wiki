@@ -696,6 +696,9 @@ export const RECIPE = [
 ### <u>Project Code</u>:
 
 #### `CategoryRecipeScreen.js`
+* Filtered recipe in the selected category.
+* Used `FlatList` to display recipes.
+
 ``` js
 import React from "react";
 import { View, Text, FlatList, StyleSheet } from "react-native";
