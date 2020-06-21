@@ -881,3 +881,57 @@ const styles = StyleSheet.create({
 export default RecipeItem;
 ```
 
+
+## 127. Passing data to the recipe detail screen
+### <u>Project Code</u>:
+#### `screens/CategoryRecipesScreen.js`
+
+* Passing `recipeId` as a parameter in the navigation
+
+``` js
+const renderRecipeItem = (itemData) => {
+    return (
+      <RecipeItem
+        // ... other args
+        onSelectRecipe={() => {
+          props.navigation.navigate({
+            routeName: "RecipeDetail",
+            params: {
+              recipeId: itemData.item.id,
+            },
+          });
+        }}
+      />
+    );
+  };
+```
+
+#### `screens/RecipeDetailScreen.js`
+* Extracted selected `selectedRecipeId`
+* Searched for selected recipe object from the database.
+* Displayed title & image of the `selectedRecipe`
+
+``` js
+const RecipeDetailScreen = (props) => {
+  const recipeId = props.navigation.getParam("recipeId");
+  const selectedRecipe = RECIPES.find((recipe) => recipe.id === recipeId);
+
+  return (
+    <View style={styles.screen}>
+      <Text style={styles.title} numberOfLines={1}>
+        {selectedRecipe.title}
+      </Text>
+      <Image style={styles.image} source={{ uri: selectedRecipe.imageUrl }} />
+    </View>
+  );
+};
+
+RecipeDetailScreen.navigationOptions = (navigationData) => {
+  const recipeId = navigationData.navigation.getParam("recipeId");
+  const selectedRecipe = RECIPES.find((recipe) => recipe.id === recipeId);
+
+  return {
+    headerTitle: selectedRecipe.title,
+  };
+};
+```
