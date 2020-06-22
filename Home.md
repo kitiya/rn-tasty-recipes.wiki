@@ -1072,3 +1072,47 @@ const RecipesFavTabNavigator = createBottomTabNavigator({
 // root navigator
 export default createAppContainer(RecipesFavTabNavigator);
 ```
+
+
+## 132. Setting Icons and Configuring Tabs
+
+### <u>Project Code</u>:
+#### `navigation/RecipesNavigator.js`
+* Adding [`navigationOptions`](https://reactnavigation.org/docs/4.x/bottom-tab-navigator/#navigationoptions-for-screens-inside-of-the-navigator) for screens inside the navigator
+``` js
+const RecipesFavTabNavigator = createBottomTabNavigator(
+  {
+    // RecipesNavigator from the createStackNavigator above
+    Recipes: {
+      screen: RecipesNavigator,
+      navigationOptions: {
+        tabBarIcon: (tabInfo) => {
+          return (
+            <Ionicons
+              name="ios-restaurant"
+              size={25}
+              color={tabInfo.tintColor}
+            />
+          );
+        },
+      },
+    },
+    Favorites: {
+      screen: FavoritesScreen,
+      navigationOptions: {
+        // tabBarLabel: "Favorites!",
+        tabBarIcon: (tabInfo) => {
+          return (
+            <Ionicons name="ios-star" size={25} color={tabInfo.tintColor} />
+          );
+        },
+      },
+    },
+  },
+  {
+    tabBarOptions: {
+      activeTintColor: Colors.accent,
+    },
+  }
+);
+```
