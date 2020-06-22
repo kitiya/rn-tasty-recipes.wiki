@@ -1119,7 +1119,7 @@ const RecipesFavTabNavigator = createBottomTabNavigator(
 
 
 ## 133. `navigationOptions` inside of a Navigator
-When defining a navigator, you can also add `navigationOptions` to it:
+When defining a navigator, you can also add [`navigationOptions`](https://reactnavigation.org/docs/4.x/bottom-tab-navigator/#navigationoptions-for-screens-inside-of-the-navigator) to it:
 
 ``` js
 const SomeNavigator = createStackNavigator({
