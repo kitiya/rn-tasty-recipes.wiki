@@ -1194,6 +1194,8 @@ export default createMaterialBottomTabNavigator(
 ### <u>Project Code</u>:
 #### `navigation/RecipesNavigator.js`
 ``` js
+
+// from the previous tutorial
 const tabScreenConfig = {
   Recipes: {
     screen: RecipesNavigator,
@@ -1219,6 +1221,7 @@ const tabScreenConfig = {
 
 const RecipesFavTabNavigator =
   Platform.OS === "android"
+      // using createMaterialBottomTabNavigator() for android
     ? createMaterialBottomTabNavigator(tabScreenConfig, {
         activeColor: Colors.light,
         shifting: true,
