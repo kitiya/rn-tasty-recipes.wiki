@@ -946,7 +946,7 @@ $ npm install react-navigation-header-buttons
 ```
 
 #### `@expo/vector-icons`
-* Also, install an Expo icon package
+* Also, install an [Expo vector icon](https://docs.expo.io/guides/icons/) package
 ```
 $ npm install @expo/vector-icons
 ```
@@ -1011,10 +1011,26 @@ RecipeDetailScreen.navigationOptions = (navigationData) => {
 
 
 ## 130. Adding Tabs-based Navigation
+A simple [tab bar](https://reactnavigation.org/docs/4.x/bottom-tab-navigator) on the bottom of the screen that lets you switch between different routes. Routes are lazily initialized -- their screen components are not mounted until they are first focused.
+
 ### Installation
+To use this navigator, ensure that you have react-navigation and its dependencies installed, then install react-navigation-tabs.
 ```
-$ npm install react-native-tabs
+$ npm install react-navigation-tabs
 ```
+
+### API
+``` js
+import { createBottomTabNavigator } from 'react-navigation-tabs';
+
+createBottomTabNavigator(RouteConfigs, TabNavigatorConfig);
+```
+For a complete usage guide please visit [Tab Navigation](https://reactnavigation.org/docs/tab-based-navigation/)
+
+#### `RouteConfigs`
+The route configs object is a mapping from route name to a route config, which tells the navigator what to present for that route, see [example](https://reactnavigation.org/docs/4.x/stack-navigator/) from stack navigator.
+
+#### [`TabNavigatorConfig`](https://reactnavigation.org/docs/4.x/bottom-tab-navigator#bottomtabnavigatorconfig)
 
 ### <u>Project Code</u>:
 #### `navigation/RecipesNavigator.js`
