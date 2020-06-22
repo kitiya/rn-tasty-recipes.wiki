@@ -935,3 +935,76 @@ RecipeDetailScreen.navigationOptions = (navigationData) => {
   };
 };
 ```
+
+
+## 128. Adding [Header Buttons](https://reactnavigation.org/docs/4.x/header-buttons)
+### Installation
+#### `react-navigation-header-buttons`
+* Installing the `react-navigation-header-buttons` that helps you set up some buttons in your header.
+```
+$ npm install react-navigation-header-buttons
+```
+
+#### `@expo/vector-icons`
+* Also, install an Expo icon package
+```
+$ npm install @expo/vector-icons
+```
+
+### <u>Project Code</u>:
+#### `component/HeaderButton.js`
+``` js
+import React from "react";
+import { Platform } from "react-native";
+import { HeaderButton } from "react-navigation-header-buttons";
+import { Ionicons } from "@expo/vector-icons";
+import Colors from "../constants/Colors";
+
+const CustomHeaderButton = (props) => {
+  return (
+    <HeaderButton
+      // forward all the props from a parent
+      {...props}
+
+      // expecting a vector icon 
+      IconComponent={Ionicons}
+
+      // icon styling
+      iconSize={23}
+      color={Platform.OS === "android" ? Colors.light : Colors.primary}
+    />
+  );
+};
+
+export default CustomHeaderButton;
+```
+
+
+#### `RecipeDetailScreen.js`
+``` js
+import { HeaderButtons, Item } from "react-navigation-header-buttons";
+import HeaderButton from "../components/HeaderButton";
+
+RecipeDetailScreen.navigationOptions = (navigationData) => {
+  const recipeId = navigationData.navigation.getParam("recipeId");
+  const selectedRecipe = RECIPES.find((recipe) => recipe.id === recipeId);
+
+  return {
+    headerTitle: selectedRecipe.title,
+    headerRight: () => (
+
+      // specified that the `<HeaderButton />` component will be used to rendered inside the `<HeaderButtons />`
+      <HeaderButtons HeaderButtonComponent={HeaderButton}>
+        <Item
+          title="Favorite" // used as a fall back, in case the icon doesn't get loaded
+          iconName="ios-star" // an icon name from the `@expo/vector-icons` library
+          onPress={() => {
+            console.log("Mark as my favorite!");
+          }}
+        />
+        // there can be more than one `<Item />` (or icons) in the header
+      </HeaderButtons>
+    ),
+  };
+};
+```
