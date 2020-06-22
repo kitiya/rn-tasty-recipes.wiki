@@ -1010,7 +1010,7 @@ RecipeDetailScreen.navigationOptions = (navigationData) => {
 ```
 
 
-## 130. Adding Tabs-based Navigation
+## 131. Adding Tabs-based Navigation
 A simple [tab bar](https://reactnavigation.org/docs/4.x/bottom-tab-navigator) on the bottom of the screen that lets you switch between different routes. Routes are lazily initialized -- their screen components are not mounted until they are first focused.
 
 ### Installation
