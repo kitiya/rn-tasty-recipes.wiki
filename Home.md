@@ -1141,3 +1141,91 @@ So what's the use of `navigationOptions` in that place then?
 The options become important **once you use the navigator itself as a screen in some other navigator** - for example if you use some stack navigator (created via `createStackNavigator()`) in a tab navigator (e.g. created via `createBottomTabNavigator()`).
 
 In such a case, the `navigationOptions` configure the "nested navigator" (which is used as a screen) for that "parent navigator". For example, you can use `navigationOptions` on the nested navigator that's used in a tab navigator to configure the tab icons.
+
+
+## 133. Adding MaterialBottomTabNavigator
+[createMaterialBottomTabNavigator](https://reactnavigation.org/docs/4.x/material-bottom-tab-navigator/) is a material-design themed tab bar on the bottom of the screen that lets you switch between different routes. Routes are lazily initialized -- their screen components are not mounted until they are first focused.
+
+### Installation
+```
+npm install react-navigation-material-bottom-tabs 
+npm install react-native-paper
+```
+
+### API
+This API also requires that you install `react-native-vector-icons`
+```
+$ expo install @expo/vector-icons
+```
+
+``` js
+import { createMaterialBottomTabNavigator } from 'react-navigation-material-bottom-tabs';
+
+createMaterialBottomTabNavigator(
+  RouteConfigs,
+  MaterialBottomTabNavigatorConfig
+);
+```
+
+#### `RouteConfigs`
+The route configs object is a mapping from route name to a route config.
+
+
+#### [`MaterialBottomTabNavigatorConfig`](https://reactnavigation.org/docs/4.x/material-bottom-tab-navigator/#materialbottomtabnavigatorconfig)
+
+### Example
+``` js
+export default createMaterialBottomTabNavigator(
+  {
+    Album: { screen: Album },
+    Library: { screen: Library },
+    History: { screen: History },
+    Cart: { screen: Cart },
+  },
+  {
+    initialRouteName: 'Album',
+    activeColor: '#f0edf6',
+    inactiveColor: '#3e2465',
+    barStyle: { backgroundColor: '#694fad' },
+  }
+);
+```
+
+### <u>Project Code</u>:
+#### `navigation/RecipesNavigator.js`
+``` js
+const tabScreenConfig = {
+  Recipes: {
+    screen: RecipesNavigator,
+    navigationOptions: {
+      tabBarIcon: (tabInfo) => {
+        return (
+          <Ionicons name="ios-restaurant" size={25} color={tabInfo.tintColor} />
+        );
+      },
+      tabBarColor: Colors.primary,
+    },
+  },
+  Favorites: {
+    screen: FavoritesScreen,
+    navigationOptions: {
+      tabBarIcon: (tabInfo) => {
+        return <Ionicons name="ios-star" size={25} color={tabInfo.tintColor} />;
+      },
+      tabBarColor: Colors.accent,
+    },
+  },
+};
+
+const RecipesFavTabNavigator =
+  Platform.OS === "android"
+    ? createMaterialBottomTabNavigator(tabScreenConfig, {
+        activeColor: Colors.light,
+        shifting: true,
+      })
+    : createBottomTabNavigator(tabScreenConfig, {
+        tabBarOptions: {
+          activeTintColor: Colors.accent,
+        },
+      });
+```
