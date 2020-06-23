@@ -1631,3 +1631,50 @@ const styles = StyleSheet.create({
 
 export default RecipeDetailScreen;
 ```
+
+
+## 141. `FiltersScreen` Content (Using the `Switch` Component)
+### Switch Component
+The [`Switch`](https://reactnative.dev/docs/switch) component renders a boolean input.
+
+This is a controlled component that requires an `onValueChange` callback that updates the `value` prop in order for the component to reflect user actions. If the `value` prop is not updated, the component will continue to render the supplied `value` prop instead of the expected result of any user actions.
+
+#### `props`
+* `value`
+* `onValueChange`
+* `trackColor`
+* `thumbColor`
+
+### <u>Project Code</u>:
+#### `screen/FiltersScreen.js`
+``` js
+const FilterSwitch = (props) => {
+  return (
+    <View style={styles.filterContainer}>
+      <Text>{props.label}</Text>
+      <Switch
+        value={props.value}
+        onValueChange={props.onChange}
+        trackColor={{ true: Colors.primary }}
+        thumbColor={Platform.OS === "android" ? Colors.primary : ""}
+      />
+    </View>
+  );
+};
+
+const FiltersScreen = (props) => {
+  const [isGluetenFree, setIsGlutenFree] = useState(false);
+
+  return (
+    <View style={styles.screen}>
+      <Text style={styles.title}>Available Filters / Restrictions</Text>
+      <FilterSwitch
+        label="Gluten-free"
+        value={isGluetenFree}
+        onChange={(newValue) => setIsGlutenFree(newValue)}
+      />
+    </View>
+  );
+};
+
+```
