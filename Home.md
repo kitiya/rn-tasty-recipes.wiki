@@ -1397,3 +1397,42 @@ FavoritesScreen.navigationOptions = (navData) => {
   };
 };
 ```
+
+
+## 137. Configuring the Drawer Navigator
+### <u>Project Code</u>:
+#### `navigation/RecipeNavigator.js`
+
+Your can update [`DrawerNavigatorConfig`](https://reactnavigation.org/docs/4.x/drawer-navigator/#drawernavigatorconfig) which is the 2nd argument of the [`createDrawerNavigator`](https://reactnavigation.org/docs/4.x/drawer-navigator/#api) function.
+* [contentOptions](https://reactnavigation.org/docs/4.x/drawer-navigator/#contentoptions-for-draweritems) for `DrawerItems`
+
+``` js
+const FiltersNavigator = createStackNavigator(
+  { Filters: FiltersScreen },
+  {
+    // navigationOptions: { drawerLable: "Filters!!" },
+    defaultNavigationOptions: defaultStackNavOptions,
+  }
+);
+
+const MainNavigator = createDrawerNavigator(
+  {
+    RecipeFavs: {
+      screen: RecipesFavTabNavigator,
+      // added new
+      navigationOptions: { drawerLabel: "Recipes" },
+    },
+    Filters: FiltersNavigator,
+  },
+  {
+    /// DrawerNavigatorConfig (added new)
+    contentOptions: {
+      activeTintColor: Colors.accent,
+      labelStyle: {
+        fontFamily: "open-sans-bold",
+      },
+    },
+    drawerBackgroundColor: Colors.accentGreen,
+  }
+);
+```
