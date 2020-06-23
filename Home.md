@@ -1313,3 +1313,87 @@ FavoritesScreen.navigationOptions = {
 
 export default FavoritesScreen;
 ```
+
+
+## 136. Adding a Menu Button & Drawer Navigation
+### [`createDrawerNavigator`](https://reactnavigation.org/docs/4.x/drawer-navigator/)
+Drawer navigation is a common pattern in navigation is to use a drawer from left (sometimes right) side for navigating between screens.
+
+### Installtion
+```
+$ npm install react-navigation-drawer
+```
+
+### [API](https://reactnavigation.org/docs/4.x/drawer-navigator/#api)
+``` js
+import { createDrawerNavigator } from 'react-navigation-drawer';
+
+createDrawerNavigator(RouteConfigs, DrawerNavigatorConfig);
+```
+
+#### `RouteConfigs`
+The route configs object is a mapping from route name to a route config, which tells the navigator what to present for that route, see example from [`createStackNavigator`](https://reactnavigation.org/docs/4.x/stack-navigator/).
+
+#### `DrawerNavigatorConfig`
+
+### <u>Project Code</u>:
+#### `navigation/RecipeNavigator.js`
+* Created `FiltersNavigator` and `createDrawerNavigator`
+``` js
+const tabScreenConfig = {
+  Recipes: RecipesNavigator,
+  Filters: FiltersNavigator,
+}
+
+const RecipesFavTabNavigator =
+  Platform.OS === "android"
+    ? createMaterialBottomTabNavigator(tabScreenConfig, {
+        activeColor: Colors.light,
+        shifting: true,
+      })
+    : createBottomTabNavigator(tabScreenConfig, {
+        tabBarOptions: {
+          activeTintColor: Colors.accent,
+        },
+      });
+
+// added new
+const FiltersNavigator = createStackNavigator({ Filters: FiltersScreen });
+
+// added new
+const MainNavigator = createDrawerNavigator({
+  RecipeFavs: RecipesFavTabNavigator,
+  Filters: FiltersNavigator,
+});
+
+// root navigator
+export default createAppContainer(MainNavigator);
+```
+
+#### `FavoritesScreen.js`
+* Added **menu button** on the `headerLeft`
+``` js
+import { HeaderButtons, Item } from "react-navigation-header-buttons";
+import HeaderButton from "../components/HeaderButton";
+
+FavoritesScreen.navigationOptions = (navData) => {
+  return {
+    headerTitle: "Favorite Recipes",
+
+    // added new
+    headerLeft: () => {
+      return (
+        <HeaderButtons HeaderButtonComponent={HeaderButton}>
+          <Item
+            title="Menu"
+            iconName="ios-menu"
+            onPress={() => {
+              navData.navigation.toggleDrawer();
+            }}
+          />
+        </HeaderButtons>
+      );
+    },
+  };
+};
+```
