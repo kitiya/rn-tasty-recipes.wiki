@@ -1436,3 +1436,67 @@ const MainNavigator = createDrawerNavigator(
   }
 );
 ```
+
+
+## 138. More Navigation Config & Styling (`fontFamily`)
+### <u>Project Code</u>:
+#### `navigation/RecipeNavigator.js`
+
+* Making sure that `fontFamily` is set up on:
+  * Stack navigator
+  * Bottom tab navigator
+    * iOS: using `createBottomTabNavigator`
+    * android: using `createMaterialBottomTabNavigator` (using Text component for styling text)
+  * Drawer navigator 
+
+``` js
+const defaultStackNavOptions = {
+  // other code
+  headerTitleStyle: { fontFamily: "open-sans-bold" },
+  headerBackTitleStyle: {
+    fontFamily: "open-sans",
+  },
+};
+
+
+const tabScreenConfig = {
+  Recipes: {
+    screen: RecipesNavigator,
+    navigationOptions: {
+      // other config
+      tabBarLabel:
+        Platform.OS === "android" ? (
+          // returning a Text component to add the `fontFamily` styling 
+          // because the `createMaterialBottomTabNavigator` doesn't support formatting yet
+          <Text style={{ fontFamily: "open-sans" }}>Recipes</Text>
+        ) : (
+          "Recipes"
+        ),
+    },
+  },
+  Favorites: {
+    screen: FavNavigator,
+    navigationOptions: {
+      tabBarLabel:
+        Platform.OS === "android" ? (
+          <Text style={{ fontFamily: "open-sans" }}>Favorites</Text>
+        ) : (
+          "Favorites"
+        ),
+    },
+  },
+};
+
+const MainNavigator = createDrawerNavigator(
+  { /* route config */ },
+  {
+    contentOptions: {
+      // other code...
+      labelStyle: {
+        fontFamily: "open-sans-bold",
+      },
+    },
+  }
+);
+
+```
