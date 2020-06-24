@@ -38,3 +38,42 @@ const recipesReducer = (state = initialState, action) => {
 export default recipesReducer;
 ```
 
+#### `store/reducers/recipes.js`
+
+``` js
+import { createStore, combineReducers } from "redux";
+import { Provider } from "react-redux";
+
+const rootReducer = combineReducers({
+  recipes: recipesReducer,
+});
+
+const store = createStore(rootReducer);
+
+```
+
+#### `App.js`
+``` js
+import { createStore, combineReducers } from "redux";
+import { Provider } from "react-redux";
+
+import RecipesNavigator from "./navigation/RecipesNavigator";
+import recipesReducer from "./store/reducers/recipes";
+
+const rootReducer = combineReducers({
+  recipes: recipesReducer,
+});
+
+const store = createStore(rootReducer);
+
+export default function App() {
+
+  // more code
+
+  return (
+    <Provider store={store}>
+      <RecipesNavigator />
+    </Provider>
+  );
+}
+```
