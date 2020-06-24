@@ -1718,6 +1718,7 @@ const FiltersScreen = (props) => {
   useEffect(() => {
 
     // using `setParams` to update the `params` value for the currently loaded screen.
+    // `setParams` causes the component to rebuild because its props (the props.navigation) change.
     navigation.setParams({ save: saveFilters });
   }, [saveFilters]);
 
