@@ -1695,6 +1695,7 @@ const FiltersScreen = (props) => {
   const [isVegan, setIsVegan] = useState(false);
   const [isVegetarian, setIsVegetarian] = useState(false);
 
+  // wrapping inside `useCallback()` to make sure that `saveFilters` only updates when our state changes.
   const saveFilters = useCallback(() => {
 
     // an object which gaters our filters
