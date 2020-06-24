@@ -79,3 +79,54 @@ export default function App() {
   );
 }
 ```
+
+
+## 149. Selecting State Slices by Using `useSelector()`
+* [`useSelector`](https://react-redux.js.org/api/hooks#useselector) allows you to extract data from the Redux store state, using a selector function.
+
+
+
+
+### <u>Project Code</u>:
+#### `screens/CategoryRecipesScreen.js`
+``` js
+import { useSelector } from "react-redux";
+
+const CategoryRecipesScreen = (props) => {
+  const availableRecipes = useSelector(
+    (state) => state.recipes.filteredRecipes
+  );
+
+  const displayedRecipes = availableRecipes.filter(
+    (recipe) => recipe.categoryIds.indexOf(catId) >= 0
+  );
+
+  // more code ..
+};
+```
+
+#### `screens/FavoritesRecipesScreen.js`
+``` js
+import { useSelector } from "react-redux";
+
+const FavoritesScreen = (props) => {
+  const favRecipe = useSelector((state) => state.recipes.favoriteRecipes);
+
+  return (
+    <RecipeList recipeListData={favRecipe} navigation={props.navigation} />
+  );
+};
+```
+
+#### `screens/RecipeDetailScreen.js`
+``` js
+import { useSelector } from "react-redux";
+
+const RecipeDetailScreen = (props) => {
+  const availabeRecipes = useSelector((state) => state.recipes.recipes);
+
+  const selectedRecipe = availabeRecipes.find(
+    (recipe) => recipe.id === recipeId
+  );
+};
+```
