@@ -1678,3 +1678,6 @@ const FiltersScreen = (props) => {
 };
 
 ```
+
+
+142. Passing Data Between Component & Navigation Options (Header)
