@@ -1681,3 +1681,77 @@ const FiltersScreen = (props) => {
 
 
 142. Passing Data Between Component & Navigation Options (Header)
+### <u>Project Code</u>:
+#### `screen/FiltersScreen.js`
+* `saveFilters`
+* `useEffects()`
+
+``` js
+const FiltersScreen = (props) => {
+  const { navigation } = props;
+
+  const [isGluetenFree, setIsGlutenFree] = useState(false);
+  const [isLactoseFree, setIsLactoseFree] = useState(false);
+  const [isVegan, setIsVegan] = useState(false);
+  const [isVegetarian, setIsVegetarian] = useState(false);
+
+  const saveFilters = useCallback(() => {
+
+    // an object which gaters our filters
+    const appliedFilters = {
+      glutenFree: isGluetenFree,
+      lactoseFree: isLactoseFree,
+      vegan: isVegan,
+      vegetarian: isVegetarian,
+    };
+
+    // we'd like to give access to this function which is a part of our component to our navigation options
+    // so that we can trigger this function from inside the navigation options
+    // for this, we can use `params`
+    console.log(appliedFilters);
+  }, [isGluetenFree, isLactoseFree, isVegan, isVegetarian]);
+
+
+  // using `useEffect` to executing code whenever our state changes.
+  // so we can forward this updated function which basically captures our current state to our navigation.
+  useEffect(() => {
+
+    // using `setParams` to update the `params` value for the currently loaded screen.
+    navigation.setParams({ save: saveFilters });
+  }, [saveFilters]);
+
+  return (
+    <View style={styles.screen}>
+      <Text style={styles.title}>Available Filters / Restrictions</Text>
+      <FilterSwitch
+        label="Gluten-free"
+        value={isGluetenFree}
+        onChange={(newValue) => setIsGlutenFree(newValue)}
+      />
+      <FilterSwitch /* Lactose-free */  />
+      <FilterSwitch /* Vegan */  />
+      <FilterSwitch /* Vegetarian */ />
+    </View>
+  );
+};
+
+FiltersScreen.navigationOptions = (navData) => {
+  return {
+    headerTitle: "Filter Recipes",
+    headerLeft: () => { /* Menu Button */ },
+    headerRight: () => (
+      <HeaderButtons HeaderButtonComponent={HeaderButton}>
+        <Item
+          title="Save"
+          iconName="ios-save"
+
+          // retrieve the `save` param that is set from the `setParam` function inside the `useEffect()`
+          // this is a valid way of communicating between components and navigation options 
+          // which typically needed when having action items in our navigation options.
+          onPress={navData.navigation.getParam("save")}
+        />
+      </HeaderButtons>
+    ),
+  };
+};
+```
