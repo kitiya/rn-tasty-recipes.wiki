@@ -1,0 +1,1 @@
+[Commit](https://github.com/kitiya/rn-tasty-recipes/commits/master) | [Wiki](https://github.com/kitiya/rn-tasty-recipes/wiki)
