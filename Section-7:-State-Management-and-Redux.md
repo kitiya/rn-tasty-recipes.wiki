@@ -60,6 +60,7 @@ import { Provider } from "react-redux";
 import RecipesNavigator from "./navigation/RecipesNavigator";
 import recipesReducer from "./store/reducers/recipes";
 
+// Combined all reducers into the `rootReducer`
 const rootReducer = combineReducers({
   recipes: recipesReducer,
 });
@@ -71,6 +72,7 @@ export default function App() {
   // more code
 
   return (
+    // wrapping the `Provider` component around our root component
     <Provider store={store}>
       <RecipesNavigator />
     </Provider>
