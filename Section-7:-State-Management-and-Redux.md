@@ -6,7 +6,7 @@
 ## 147. What is `State` & What is `Redux`
 ![Redux](https://i.imgur.com/xHKauSc.png)
 ### Central Store
-* Redux introduces a central store in JavaScript memory to keep track of your entire application state.
+* Central Store: Redux introduces a central store in JavaScript memory to keep track of your entire application state.
 * Component
 * Dispatches
 * Actions
