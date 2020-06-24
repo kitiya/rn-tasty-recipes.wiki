@@ -1782,7 +1782,7 @@ Therefore, if you have a function (A) inside of a function (B), the inner functi
 That means that in a functional component, **any function you define inside of it is re-created whenever the component rebuilds**.
 
 
-#### Example:
+### Example:
 ``` js
 const MyComponent = props => {
     const innerFunction = () => {
@@ -1810,7 +1810,7 @@ const MyComponent = props => {
 };
 ```
 
-Why is this code problematic?
+**Why is this code problematic?**
 
 The effect re-runs whenever `innerFunction` changes. As stated, it is re-created whenever `MyComponent` re-builds.
 
