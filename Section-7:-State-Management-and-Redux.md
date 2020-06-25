@@ -134,5 +134,45 @@ const RecipeDetailScreen = (props) => {
 
 ## 150. Redux Data & Navigation Options
 ### <u>Project Code</u>:
-* Passing data from a parent component to a child component
-#### `screens/CategoryRecipesScreen.js`
+* Passing `recipeTitle` data from parent components (`CategoryRecipesScreen` and `FavoritesScreen`)  to a child component (`RecipeDetailScreen`)
+
+#### `component/RecipeList.js`
+``` js
+const RecipeList = (props) => {
+  const renderRecipeItem = (itemData) => {
+    return (
+      <RecipeItem
+
+        // more code ..
+
+        onSelectRecipe={() => {
+          props.navigation.navigate({
+            routeName: "RecipeDetail",
+            params: {
+              recipeId: itemData.item.id,
+
+              // added new
+              recipeTitle: itemData.item.title,
+            },
+          });
+        }}
+      />
+    );
+  };
+```
+
+#### `component/RecipeList.js`
+``` js
+RecipeDetailScreen.navigationOptions = (navigationData) => {
+  // const recipeId = navigationData.navigation.getParam("recipeId");
+  // const selectedRecipe = RECIPES.find((recipe) => recipe.id === recipeId);
+
+  // added new
+  const recipeTitle = navigationData.navigation.getParam("recipeTitle");
+
+  return {
+    headerTitle: recipeTitle,
+    // more code ...
+  };
+};
+```
