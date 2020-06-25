@@ -130,3 +130,9 @@ const RecipeDetailScreen = (props) => {
   );
 };
 ```
+
+
+## 150. Redux Data & Navigation Options
+### <u>Project Code</u>:
+* Passing data from a parent component to a child component
+#### `screens/CategoryRecipesScreen.js`
