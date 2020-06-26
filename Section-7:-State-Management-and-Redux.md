@@ -296,3 +296,97 @@ RecipeDetailScreen.navigationOptions = (navigationData) => {
   };
 };
 ```
+
+
+
+## 152. Switching the Favorite Icon (solid / outline)
+### <u>Project Code</u>:
+
+#### `screen/RecipeDetailScreen.js`
+``` js
+const RecipeDetailScreen = (props) => {
+  const recipeId = props.navigation.getParam("recipeId");
+
+  // Check if the displayed recipe item is in the favorite recipe list
+  const currentRecipeIsFavorite = useSelector((state) =>
+    state.recipes.favoriteRecipes.some((recipe) => recipe.id === recipeId)
+  );
+
+  // Update navigation params when the `isFav` property changes
+  useEffect(() => {
+    props.navigation.setParams({ isFav: currentRecipeIsFavorite });
+  }, [currentRecipeIsFavorite]);
+};
+
+RecipeDetailScreen.navigationOptions = (navigationData) => {
+
+  // loaded the `isFav` prop from the navigation param
+  const isFavorite = navigationData.navigation.getParam("isFav");
+
+  return {
+    headerTitle: recipeTitle,
+    headerRight: () => (
+      <HeaderButtons HeaderButtonComponent={HeaderButton}>
+        <Item
+          title="Favorite"
+
+          // update icon from solid <=> ouline, depending on the `isFavorite` property
+          iconName={isFavorite ? "ios-star" : "ios-star-outline"}
+          onPress={toggleFavorite}
+        />
+      </HeaderButtons>
+    ),
+  };
+};
+```
+
+
+#### `components/RecipeList.js`
+``` js
+import { useSelector } from "react-redux";
+
+const RecipeList = (props) => {
+
+  // pulling `favoriteRecipes` list from the central store.
+  const favoriteRecipes = useSelector((state) => state.recipes.favoriteRecipes);
+
+  const renderRecipeItem = (itemData) => {
+
+    // check if the curerent recipe item is in the `favoriteRecipes` list
+    const isFavorite = favoriteRecipes.find(
+      (recipe) => recipe.id === itemData.item.id
+    );
+
+    return (
+      <RecipeItem
+        // more code...
+
+        onSelectRecipe={() => {
+          props.navigation.navigate({
+            routeName: "RecipeDetail",
+            params: {
+              recipeId: itemData.item.id,
+              recipeTitle: itemData.item.title,
+
+              // passing this prop through the navigation param to make sure that
+              // the star gets painted right away when the RecipeDeatilScreen is loaded.
+              isFav: isFavorite,
+            },
+          });
+        }}
+      />
+    );
+  };
+
+  return (
+    <View style={styles.recipeList}>
+      <FlatList
+        keyExtractor={(item, index) => item.id}
+        data={props.recipeListData}
+        renderItem={renderRecipeItem}
+        style={{ width: "100%" }}
+      />
+    </View>
+  );
+};
+```
