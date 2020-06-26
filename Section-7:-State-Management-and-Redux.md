@@ -176,3 +176,123 @@ RecipeDetailScreen.navigationOptions = (navigationData) => {
   };
 };
 ```
+
+
+## `151. Dispatching Actions & Reducer Logic`
+### <u>Project Code</u>:
+
+#### `store/actions/recipe.js`
+``` js
+export const TOGGLE_FAVORITE = "TOGGLE_FAVORITE";
+
+export const toggleFavorite = (id) => {
+  return {
+    type: TOGGLE_FAVORITE,
+    recipeId: id,
+  };
+};
+
+```
+
+#### `store/reducers/recipe.js`
+* Add or remove `recipe` from the `favoriteRecipes` list
+
+``` js
+import { RECIPES } from "../../data/dummy-data";
+import { TOGGLE_FAVORITE } from "../actions/recipes";
+
+const initialState = {
+  recipes: RECIPES,
+  filteredRecipes: RECIPES,
+  favoriteRecipes: [],
+};
+
+const recipesReducer = (state = initialState, action) => {
+  switch (action.type) {
+    case TOGGLE_FAVORITE:
+      const existingIndex = state.favoriteRecipes.findIndex(
+        (recipe) => recipe.id === action.recipeId
+      );
+
+      if (existingIndex >= 0) { // remove if found recipe in the favorite list
+        // copied the favoriteRecipes
+        const updatedFavRecipes = [...state.favoriteRecipes];
+
+        // removed the recipe
+        updatedFavRecipes.splice(existingIndex, 1);
+
+        return {
+          ...state,
+          favoriteRecipes: updatedFavRecipes,
+        };
+      } else { // add if not found in the favorite list
+        // search for the `recipe` object
+        const recipe = state.recipes.find(
+          (recipe) => recipe.id === action.recipeId
+        );
+        return {
+          ...state,
+
+          // add the `recipe` object to the list
+          favoriteRecipes: state.favoriteRecipes.concat(recipe),
+        };
+      }
+      break;
+    default:
+      // use case: first reloaded the app
+      return state;
+  }
+};
+
+export default recipesReducer;
+```
+
+
+#### `screens/RecipeDetailScreen.js`
+* Dispatching the `toggleFavorite` action
+
+``` js
+import { useSelector, useDispatch } from "react-redux";
+import { toggleFavorite } from "../store/actions/recipes";
+
+const RecipeDetailScreen = (props) => {
+  const recipeId = props.navigation.getParam("recipeId");
+
+  const availabeRecipes = useSelector((state) => state.recipes.recipes);
+  const selectedRecipe = availabeRecipes.find(
+    (recipe) => recipe.id === recipeId
+  );
+
+  const dispatch = useDispatch();
+
+  // using `useCallback()` function to avoid a infinite loop
+  const toggleFavoriteHandler = useCallback(() => {
+    dispatch(toggleFavorite(recipeId));
+  }, [dispatch, recipeId]);
+
+  // Passing the `toggleFavoriteHandler()` function to the navigation header through the `setParams()`
+  useEffect(() => {
+    props.navigation.setParams({ toggleFav: toggleFavoriteHandler });
+  }, [toggleFavoriteHandler]);
+
+  return (
+    <ScrollView>
+      // more code to display recipe detail
+    </ScrollView>
+  );
+};
+
+RecipeDetailScreen.navigationOptions = (navigationData) => {
+  const recipeTitle = navigationData.navigation.getParam("recipeTitle");
+  const toggleFavorite = navigationData.navigation.getParam("toggleFav");
+
+  return {
+    headerTitle: recipeTitle,
+    headerRight: () => (
+      <HeaderButtons HeaderButtonComponent={HeaderButton}>
+        <Item title="Favorite" iconName="ios-star" onPress={toggleFavorite} /> 
+      </HeaderButtons>
+    ),
+  };
+};
+```
