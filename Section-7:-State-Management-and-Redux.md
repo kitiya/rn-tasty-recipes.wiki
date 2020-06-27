@@ -479,3 +479,52 @@ const recipesReducer = (state = initialState, action) => {
 };
 
 ```
+
+
+## 155. Dispatching filters actions
+### <u>Project Code</u>:
+
+#### `screen/FiltersScreen.js`
+``` js
+import { useDispatch } from "react-redux";
+import { setFilters } from "../store/actions/recipes";
+
+const FiltersScreen = (props) => {
+  const { navigation } = props;
+  const dispatch = useDispatch();
+
+  const saveFilters = useCallback(() => {
+    const appliedFilters = {
+      glutenFree: isGluetenFree,
+      lactoseFree: isLactoseFree,
+      vegan: isVegan,
+      vegetarian: isVegetarian,
+    };
+
+    // dispatching the setFilters action from the central store
+    dispatch(setFilters(appliedFilters));
+
+    // kty: redirect to the category screen
+    navigation.navigate("Categories");
+  }, [dispatch, isGluetenFree, isLactoseFree, isVegan, isVegetarian]);
+
+  useEffect(() => {
+    navigation.setParams({ save: saveFilters });
+  }, [saveFilters]);
+};
+```
+
+#### `screen/CategoryRecipesScreen.js`
+``` js
+const CategoryRecipesScreen = (props) => {
+
+  // rendering a fallback text when displayedRecipes list is empty
+  if (displayedRecipes.length === 0) {
+    return (
+      <View style={styles.emptyRecipeList}>
+        <DefaultText>No recipes found. Maybe, check your filters?</DefaultText>
+      </View>
+    );
+  }
+};
+```
