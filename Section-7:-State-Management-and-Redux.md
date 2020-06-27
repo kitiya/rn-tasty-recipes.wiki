@@ -390,3 +390,32 @@ const RecipeList = (props) => {
   );
 };
 ```
+
+
+
+## 153. Rendering a fallback text (for an empty favorite list)
+### <u>Project Code</u>:
+
+#### `screen/RecipeDetailScreen.js`
+``` js
+import { View, StyleSheet } from "react-native";
+import DefaultText from "../components/DefaultText";
+
+const FavoritesScreen = (props) => {
+  const favRecipe = useSelector((state) => state.recipes.favoriteRecipes);
+
+  // rendering a fallback text when the `favRecipe` list is empty
+  if (favRecipe.length === 0 || !favRecipe) {
+    return (
+      <View style={styles.emptyFav}>
+        <DefaultText>No favorite recipes found. Start adding some!</DefaultText>
+      </View>
+    );
+  }
+
+  return (
+    <RecipeList recipeListData={favRecipe} navigation={props.navigation} />
+  );
+};
+
+```
