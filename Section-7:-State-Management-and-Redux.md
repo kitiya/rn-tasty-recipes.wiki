@@ -396,7 +396,7 @@ const RecipeList = (props) => {
 ## 153. Rendering a fallback text (for an empty favorite list)
 ### <u>Project Code</u>:
 
-#### `screen/RecipeDetailScreen.js`
+#### `screen/FavoritesScreen.js`
 ``` js
 import { View, StyleSheet } from "react-native";
 import DefaultText from "../components/DefaultText";
@@ -416,6 +416,66 @@ const FavoritesScreen = (props) => {
   return (
     <RecipeList recipeListData={favRecipe} navigation={props.navigation} />
   );
+};
+
+```
+
+
+## 154. Adding filtering logic (recipesReducer)
+
+### <u>Project Code</u>:
+
+#### `store/actions/recipes.js`
+``` js
+export const SET_FILTERS = "SET_FILTERS";
+
+export const setFilters = (filterSettings) => {
+  return {
+    type: SET_FILTERS,
+    filters: filterSettings,
+  };
+};
+```
+
+#### `store/reducer/recipes.js`
+``` js
+import { SET_FILTERS } from "../actions/recipes";
+
+const initialState = {
+  recipes: RECIPES,
+  filteredRecipes: RECIPES,
+  favoriteRecipes: [],
+};
+
+const recipesReducer = (state = initialState, action) => {
+  switch (action.type) {
+    case TOGGLE_FAVORITE:
+      // more code..
+
+    case SET_FILTERS:
+      const appliedFilters = action.filters;
+      const updatedFilteredRecipes = state.recipes.filter((recipe) => {
+        if (appliedFilters.glutenFree && !recipe.isGlutenFree) {
+          return false;
+        }
+        if (appliedFilters.lactoseFree && !recipe.isLactoseFree) {
+          return false;
+        }
+        if (appliedFilters.vegetarian && !recipe.isVegetarian) {
+          return false;
+        }
+        if (appliedFilters.vegan && !recipe.isVegan) {
+          return false;
+        }
+        return true;
+      });
+
+      return { ...state, filteredRecipes: updatedFilteredRecipes };
+
+      break;
+    default:
+      return state;
+  }
 };
 
 ```
